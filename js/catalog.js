@@ -1281,20 +1281,21 @@
           '<section class="tt-upcoming" id="upcoming-departures" hidden></section>' +
           '<section class="tt-search-results" id="tour-search-results" hidden></section>' +
           catalogue +
-          '<section class="tt-about-company" id="about-company">' +
+          '<section class="tt-about-company" id="about-company" aria-labelledby="about-company-title">' +
             '<img class="tt-about-photo" src="img/about-team.webp" alt="' +
               esc(tr("about.photoAlt")) + '" />' +
             '<div class="tt-about-main">' +
               '<img class="tt-about-logo" src="img/etihad-logo.png" alt="Etihad" />' +
-              '<h2>' + esc(tr("about.title")) + '</h2>' +
+              '<p class="tt-about-kicker">' + esc(tr("about.kicker")) + '</p>' +
+              '<h2 id="about-company-title">' + esc(tr("about.title")) + '</h2>' +
               '<p>' + esc(tr("about.text")) + '</p>' +
             "</div>" +
-            '<div class="tt-about-stats" aria-label="' + esc(tr("about.facts")) + '">' +
-              '<div class="tt-about-stat"><strong>2022</strong><span>' +
+            '<div class="tt-about-stats" role="list" aria-label="' + esc(tr("about.facts")) + '">' +
+              '<div class="tt-about-stat" role="listitem"><strong>2022</strong><span>' +
                 esc(tr("about.founded")) + '</span></div>' +
-              '<div class="tt-about-stat"><strong>40 000+</strong><span>' +
+              '<div class="tt-about-stat" role="listitem"><strong>40 000+</strong><span>' +
                 esc(tr("about.pilgrims")) + '</span></div>' +
-              '<div class="tt-about-stat"><strong>100+</strong><span>' +
+              '<div class="tt-about-stat" role="listitem"><strong>100+</strong><span>' +
                 esc(tr("about.specialists")) + '</span></div>' +
             "</div>" +
           "</section>" +

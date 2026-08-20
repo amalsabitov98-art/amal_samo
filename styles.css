@@ -4437,7 +4437,7 @@ select { font-family: inherit; }
 
 .tt-about-company {
   --about-gold: #c79a36;
-  --about-ink: #003b34;
+  --about-ink: #002b27;
   position: relative;
   min-height: 100svh;
   overflow: hidden;
@@ -4476,6 +4476,15 @@ select { font-family: inherit; }
   height: auto;
   margin: 0 0 clamp(24px, 4vh, 42px) auto;
   filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.28));
+}
+.tt-about-kicker {
+  margin: 0 0 14px;
+  color: #d9b85e;
+  font-size: clamp(0.72rem, 0.8vw, 0.9rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 .tt-about-main h2 {
   max-width: 680px;
@@ -5449,7 +5458,7 @@ a.tt-contact-row:hover { color: var(--cc); }
   .tt-about-main p { margin-top: 16px; font-size: 0.86rem; }
   .tt-about-stats { min-height: 150px; }
   .tt-about-stat strong { font-size: clamp(1.9rem, 9vw, 2.8rem); }
-  .tt-about-stat span { font-size: 0.54rem; }
+  .tt-about-stat span { font-size: 0.7rem; }
   .tt-public-footer { display: grid; gap: 5px; }
   .tt-modal { padding: 0; }
   .tt-modal-card { max-height: 100vh; border-radius: 0; }

@@ -111,6 +111,11 @@ console.log("\nТитульная страница");
           img.complete && img.naturalWidth > 0));
   check("старый логотип-заглушка из блока «О компании» удалён",
         (await page.locator("#about-company .tt-about-emblem").count()) === 0);
+  check("блок явно подписан как «О компании»",
+        (await page.locator("#about-company .tt-about-kicker").textContent()).trim() === "О компании");
+  check("показатели размечены как доступный список",
+        await page.locator("#about-company .tt-about-stats").getAttribute("role") === "list" &&
+        (await page.locator("#about-company .tt-about-stat[role='listitem']").count()) === 3);
 
   await page.locator('[data-showcase-card="1"]').click();
   await page.waitForTimeout(1100);

@@ -4458,7 +4458,7 @@ select { font-family: inherit; }
 
 .tt-about-company {
   --about-gold: #c79a36;
-  --about-ink: #003b34;
+  --about-ink: #002b27;
   position: relative;
   min-height: 100svh;
   overflow: hidden;
@@ -4497,6 +4497,15 @@ select { font-family: inherit; }
   height: auto;
   margin: 0 0 clamp(24px, 4vh, 42px) auto;
   filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.28));
+}
+.tt-about-kicker {
+  margin: 0 0 14px;
+  color: #d9b85e;
+  font-size: clamp(0.72rem, 0.8vw, 0.9rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 .tt-about-main h2 {
   max-width: 680px;
@@ -5470,7 +5479,7 @@ a.tt-contact-row:hover { color: var(--cc); }
   .tt-about-main p { margin-top: 16px; font-size: 0.86rem; }
   .tt-about-stats { min-height: 150px; }
   .tt-about-stat strong { font-size: clamp(1.9rem, 9vw, 2.8rem); }
-  .tt-about-stat span { font-size: 0.54rem; }
+  .tt-about-stat span { font-size: 0.7rem; }
   .tt-public-footer { display: grid; gap: 5px; }
   .tt-modal { padding: 0; }
   .tt-modal-card { max-height: 100vh; border-radius: 0; }
@@ -13595,6 +13604,7 @@ window.TURON_DESTINATIONS = [
       "catalog.kicker": "Коллекция Etihad",
       "catalog.title": "Выберите направление",
       "catalog.text": "Откройте программы, ближайшие даты и доступные варианты размещения.",
+      "about.kicker": "О компании",
       "about.title": "Мы собираем путешествие целиком.",
       "about.text": "С 2022 года организуем весь путь — от маршрута до возвращения домой.",
       "about.photoAlt": "Команда Etihad планирует маршрут с партнёрами",
@@ -13671,6 +13681,7 @@ window.TURON_DESTINATIONS = [
       "catalog.kicker": "Etihad kolleksiyasi",
       "catalog.title": "Yo‘nalishni tanlang",
       "catalog.text": "Dasturlar, yaqin sanalar va joylashuv variantlarini ko‘ring.",
+      "about.kicker": "Kompaniya haqida",
       "about.title": "Sayohatni to‘liq tashkil qilamiz.",
       "about.text": "2022-yildan beri yo‘nalishdan uyga qaytishgacha bo‘lgan butun safarni tashkil qilamiz.",
       "about.photoAlt": "Etihad jamoasi hamkorlar bilan yo‘nalishni rejalashtirmoqda",
@@ -13747,6 +13758,7 @@ window.TURON_DESTINATIONS = [
       "catalog.kicker": "The Etihad collection",
       "catalog.title": "Choose a destination",
       "catalog.text": "Explore programmes, upcoming dates and available accommodation options.",
+      "about.kicker": "About us",
       "about.title": "We build the entire journey.",
       "about.text": "Since 2022, we have organised every stage — from the route to the return home.",
       "about.photoAlt": "The Etihad team planning a route with partners",
@@ -13823,12 +13835,13 @@ window.TURON_DESTINATIONS = [
       "catalog.kicker": "Etihad koleksiyonu",
       "catalog.title": "Rotanızı seçin",
       "catalog.text": "Programları, yaklaşan tarihleri ve konaklama seçeneklerini inceleyin.",
+      "about.kicker": "Hakkımızda",
       "about.title": "Yolculuğun tamamını planlıyoruz.",
       "about.text": "2022'den beri rotadan eve dönüşe kadar tüm yolculuğu organize ediyoruz.",
       "about.photoAlt": "Etihad ekibi ortaklarıyla bir rota planlıyor",
       "about.facts": "Rakamlarla Etihad",
       "about.founded": "Kuruluş yılı",
-      "about.pilgrims": "Yıllık ziyaretçi",
+      "about.pilgrims": "Yıllık hac ve umre yolcusu",
       "about.specialists": "Uzman",
       "contact.kicker": "Bize ulaşın",
       "contact.title": "Turu size göre kuralım",
@@ -15625,20 +15638,21 @@ window.TURON_DESTINATIONS = [
           '<section class="tt-upcoming" id="upcoming-departures" hidden></section>' +
           '<section class="tt-search-results" id="tour-search-results" hidden></section>' +
           catalogue +
-          '<section class="tt-about-company" id="about-company">' +
+          '<section class="tt-about-company" id="about-company" aria-labelledby="about-company-title">' +
             '<img class="tt-about-photo" src="img/about-team.webp" alt="' +
               esc(tr("about.photoAlt")) + '" />' +
             '<div class="tt-about-main">' +
               '<img class="tt-about-logo" src="img/etihad-logo.png" alt="Etihad" />' +
-              '<h2>' + esc(tr("about.title")) + '</h2>' +
+              '<p class="tt-about-kicker">' + esc(tr("about.kicker")) + '</p>' +
+              '<h2 id="about-company-title">' + esc(tr("about.title")) + '</h2>' +
               '<p>' + esc(tr("about.text")) + '</p>' +
             "</div>" +
-            '<div class="tt-about-stats" aria-label="' + esc(tr("about.facts")) + '">' +
-              '<div class="tt-about-stat"><strong>2022</strong><span>' +
+            '<div class="tt-about-stats" role="list" aria-label="' + esc(tr("about.facts")) + '">' +
+              '<div class="tt-about-stat" role="listitem"><strong>2022</strong><span>' +
                 esc(tr("about.founded")) + '</span></div>' +
-              '<div class="tt-about-stat"><strong>40 000+</strong><span>' +
+              '<div class="tt-about-stat" role="listitem"><strong>40 000+</strong><span>' +
                 esc(tr("about.pilgrims")) + '</span></div>' +
-              '<div class="tt-about-stat"><strong>100+</strong><span>' +
+              '<div class="tt-about-stat" role="listitem"><strong>100+</strong><span>' +
                 esc(tr("about.specialists")) + '</span></div>' +
             "</div>" +
           "</section>" +
